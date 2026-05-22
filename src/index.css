@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-gray-100 antialiased min-h-screen;
+  }
+
+  .scroll-mt-sticky {
+    scroll-margin-top: 5.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .scroll-mt-sticky {
+      scroll-margin-top: 6.5rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .scroll-mt-sticky {
+      scroll-margin-top: 7rem;
+    }
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  select {
+    color-scheme: dark;
+  }
+
+  select option {
+    background-color: #161b22;
+    color: #f3f4f6;
+  }
+}
+
+@layer components {
+  /** Huecos libres — verde con rayas diagonales */
+  .time-free-striped {
+    background-color: rgba(34, 197, 94, 0.1);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      rgba(34, 197, 94, 0.22) 5px,
+      rgba(34, 197, 94, 0.22) 10px
+    );
+    border-color: rgba(34, 197, 94, 0.45) !important;
+  }
+
+  .widget-card {
+    @apply bg-surface-raised border border-surface-border rounded-lg p-2.5 sm:p-4 md:p-5 shadow-glow;
+  }
+
+  .widget-title {
+    @apply text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5 sm:mb-3;
+  }
+
+  .btn-primary {
+    @apply px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-md sm:rounded-lg bg-accent-electric/20 text-accent-electric border border-accent-electric/40
+      hover:bg-accent-electric/30 transition font-medium text-xs sm:text-sm;
+  }
+
+  .btn-secondary {
+    @apply px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-md sm:rounded-lg bg-surface border border-surface-border text-gray-300
+      hover:border-gray-500 transition font-medium text-xs sm:text-sm;
+  }
+
+  .input-field {
+    @apply w-full bg-surface border border-surface-border rounded-md sm:rounded-lg px-2 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm text-gray-100
+      focus:outline-none focus:border-accent-electric/60 focus:ring-1 focus:ring-accent-electric/30;
+  }
+
+  .input-field select,
+  select.input-field {
+    color-scheme: dark;
+    @apply bg-[#161b22] text-gray-100;
+  }
+
+  .progress-track {
+    @apply h-2.5 bg-surface rounded-full overflow-hidden border border-surface-border;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-accent-electric to-accent-neon transition-all duration-500;
+  }
+
+  .metrics-grid {
+    @apply grid gap-3;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 360px) {
+    .metrics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .metric-card {
+    @apply p-2 sm:p-3 rounded-md sm:rounded-lg bg-surface border border-surface-border min-w-0;
+  }
+
+  .metric-card-label {
+    @apply text-xs font-medium text-gray-300 mb-2 leading-tight;
+  }
+
+  .time-select {
+    color-scheme: dark;
+  }
+
+  .time-select-field {
+    @apply border-0 py-2 pl-2.5 pr-7 cursor-pointer text-sm font-semibold
+      text-gray-100 bg-[#161b22]
+      focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent-electric/50
+      appearance-none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%239ca3af' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+  }
+
+  .time-select-field option {
+    background-color: #161b22;
+    color: #f3f4f6;
+    padding: 4px 8px;
+  }
+
+  .time-select-field--compact {
+    @apply py-1.5 pl-2 pr-6 text-xs min-w-[3.25rem];
+  }
+
+  .metric-card-input {
+    @apply flex-1 min-w-0 w-0 max-w-full bg-surface-raised border border-surface-border rounded-md sm:rounded-lg
+      px-2 py-1.5 sm:px-3 sm:py-2 text-sm sm:text-base font-mono font-semibold text-accent-neon
+      focus:outline-none focus:border-accent-electric/60 focus:ring-1 focus:ring-accent-electric/30;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: #111 !important;
+  }
+
+  .sticky,
+  header,
+  footer,
+  .print\:hidden,
+  nav[aria-label='Ir a sección'],
+  main > .grid {
+    display: none !important;
+  }
+
+  #sec-horario,
+  .schedule-print-root {
+    display: block !important;
+  }
+
+  .schedule-print-root {
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    page-break-inside: avoid;
+  }
+
+  .schedule-timeline-visual {
+    height: auto !important;
+    max-height: none !important;
+    page-break-inside: avoid;
+  }
+
+  .weekly-grid-wrap {
+    overflow: visible !important;
+  }
+
+  .weekly-grid-wrap table {
+    font-size: 9px;
+  }
+
+  .schedule-timeline-visual [class*='bg-'],
+  .time-free-striped {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
