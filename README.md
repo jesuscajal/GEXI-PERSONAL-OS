@@ -20,12 +20,26 @@ npm run build
 npm run preview
 ```
 
+### Actualizar datos precargados (deploy)
+
+Con la app abierta en el navegador (`npm run dev`), exportá tu `localStorage` al repo:
+
+```bash
+npm run export-state
+git add src/data/preloadedState.json
+git commit -m "Actualizar estado precargado"
+git push
+```
+
+En Render, al **primer acceso desde el celular** (sin datos guardados aún), se cargan esos datos. Después, los cambios se guardan en el navegador del teléfono.
+
 ## Arquitectura
 
 | Ruta | Rol |
 |------|-----|
 | `src/context/AppContext.jsx` | Estado global + reducer |
 | `src/utils/storage.js` | Persistencia `localStorage` (punto de swap a Firebase) |
+| `src/data/preloadedState.json` | Estado inicial en Render (primera visita sin datos locales) |
 | `src/data/constants.js` | Fechas, metas, rutina, defaults |
 | `src/components/thesis/` | Widgets A, B, C |
 | `src/components/physical/` | Widgets D–G |

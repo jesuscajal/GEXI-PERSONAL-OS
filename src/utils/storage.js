@@ -4,8 +4,13 @@ import {
   STORAGE_KEY,
   THESIS_DEFAULT_TOTAL_PAGES,
 } from '../data/constants';
+import { PRELOADED_STATE } from '../data/preloadedState';
 import { getDefaultScheduleBlocks } from './schedule';
 import { clampTotalPages } from './thesis';
+
+function baseState() {
+  return structuredClone(PRELOADED_STATE);
+}
 
 /** Capa de persistencia — reemplazar por Firebase/API sin tocar los widgets */
 export function loadState() {
@@ -13,18 +18,18 @@ export function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return migrateLegacyOrDefault();
     const parsed = JSON.parse(raw);
-    return normalizeState(deepMerge(structuredClone(DEFAULT_STATE), parsed));
+    return normalizeState(deepMerge(baseState(), parsed));
   } catch {
-    return structuredClone(DEFAULT_STATE);
+    return normalizeState(baseState());
   }
 }
 
 function migrateLegacyOrDefault() {
   try {
     const legacy = localStorage.getItem('gexi-personal-os-v1');
-    if (!legacy) return structuredClone(DEFAULT_STATE);
+    if (!legacy) return normalizeState(baseState());
     const parsed = JSON.parse(legacy);
-    const state = structuredClone(DEFAULT_STATE);
+    const state = baseState();
     if (parsed.thesis?.chapterProgress) {
       const cp = parsed.thesis.chapterProgress;
       const approx =
@@ -41,9 +46,9 @@ function migrateLegacyOrDefault() {
     }
     if (parsed.physical) Object.assign(state.physical, parsed.physical);
     if (parsed.professional) Object.assign(state.professional, parsed.professional);
-    return normalizeState(state);
+    return normalizeState(deepMerge(baseState(), state));
   } catch {
-    return structuredClone(DEFAULT_STATE);
+    return normalizeState(baseState());
   }
 }
 

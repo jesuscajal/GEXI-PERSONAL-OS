@@ -1,0 +1,104 @@
+{
+  "thesis": {
+    "totalPages": 110,
+    "currentPage": 0,
+    "writingSecondsLeft": 10800,
+    "timerRunning": false,
+    "writingHook": ""
+  },
+  "physical": {
+    "trainingCompleted": {},
+    "weightKg": 65,
+    "heightM": 1.62,
+    "muscleMassKg": null,
+    "maxPullups": null,
+    "weightHistory": [
+      {
+        "date": "2026-05-22",
+        "value": 65
+      }
+    ],
+    "proteinGoal": false,
+    "caloricDeficit": false,
+    "photos": {
+      "before": null,
+      "after": null
+    }
+  },
+  "professional": {
+    "projects": [
+      {
+        "id": "proj-encuesta",
+        "name": "Encuesta — relevamiento de leads inmobiliarios",
+        "notes": "Primer proyecto. Informe ejecutivo ya entregado.",
+        "status": "entregado",
+        "progress": 100,
+        "deliveredAt": "2026-05-22",
+        "createdAt": "2026-05-01",
+        "tasks": [
+          {
+            "id": "enc-1",
+            "text": "Encuesta diseñada y aplicada",
+            "done": true
+          },
+          {
+            "id": "enc-2",
+            "text": "Relevamiento de leads",
+            "done": true
+          },
+          {
+            "id": "enc-3",
+            "text": "Informe ejecutivo entregado",
+            "done": true
+          }
+        ]
+      },
+      {
+        "id": "proj-seguimiento",
+        "name": "Sistema de seguimiento de leads",
+        "notes": "Seguimiento post-relevamiento de los leads obtenidos.",
+        "status": "en_curso",
+        "progress": 0,
+        "deliveredAt": null,
+        "createdAt": "2026-05-22",
+        "tasks": [
+          {
+            "id": "seg-1",
+            "text": "Definir requerimientos y alcance",
+            "done": false
+          },
+          {
+            "id": "seg-2",
+            "text": "Diseño / arquitectura del sistema",
+            "done": false
+          },
+          {
+            "id": "seg-3",
+            "text": "Desarrollo",
+            "done": false
+          },
+          {
+            "id": "seg-4",
+            "text": "Pruebas y entrega",
+            "done": false
+          }
+        ]
+      }
+    ],
+    "initialCapital": 3000000,
+    "savingsByMonth": {},
+    "monthlySavingsProjection": 0,
+    "salaryBoostJuly": true
+  },
+  "schedule": {
+    "sleepStart": "23:00",
+    "sleepEnd": "07:00",
+    "blocks": [],
+    "customBlocks": [],
+    "gridNotes": {},
+    "minFreeSlot": 30
+  },
+  "notes": {
+    "byDate": {}
+  }
+}
